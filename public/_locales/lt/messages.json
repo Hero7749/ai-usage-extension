@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Duomenų dar nėra. Prisijungę atidarykite gemini.google.com ir atnaujinkite."
   },
+  "emptyMuse": {
+    "message": "Duomenų dar nėra. Prisijungę atidarykite muse.ai ir atnaujinkite."
+  },
   "emptyOpenCode": {
     "message": "Duomenų dar nėra. Nustatymuose pridėkite API raktą iš opencode.ai/console ir atnaujinkite."
   },

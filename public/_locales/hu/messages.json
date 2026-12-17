@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Még nincs adat. Nyisd meg a gemini.google.com oldalt bejelentkezve, majd frissíts."
   },
+  "emptyMuse": {
+    "message": "Még nincs adat. Nyisd meg a muse.ai oldalt bejelentkezve, majd frissíts."
+  },
   "emptyOpenCode": {
     "message": "Még nincs adat. Adj hozzá egy API-kulcsot a(z) opencode.ai/console oldalról a beállításokban, majd frissíts."
   },

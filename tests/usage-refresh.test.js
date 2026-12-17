@@ -9,7 +9,7 @@ const sample = (percentage) => ({
   status: 'ok',
   lastUpdated: 123,
 });
-const providers = ['Claude', 'Codex', 'MiniMax', 'Kimi', 'Cursor', 'MiMo', 'Qwen', 'Gemini'];
+const providers = ['Claude', 'Codex', 'MiniMax', 'Kimi', 'Cursor', 'MiMo', 'Qwen', 'Gemini', 'Muse'];
 
 const allVisible = {
   providers: Object.fromEntries(

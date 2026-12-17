@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "暂无数据。请在登录状态下打开 gemini.google.com，然后刷新。"
   },
+  "emptyMuse": {
+    "message": "暂无数据。请在登录状态下打开 muse.ai，然后刷新。"
+  },
   "emptyOpenCode": {
     "message": "暂无数据。请在设置中添加来自 opencode.ai/console 的 API 密钥，然后刷新。"
   },

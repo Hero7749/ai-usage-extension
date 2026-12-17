@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "ఇంకా డేటా లేదు. సైన్ ఇన్ అయి gemini.google.com తెరిచి రిఫ్రెష్ చేయండి."
   },
+  "emptyMuse": {
+    "message": "ఇంకా డేటా లేదు. సైన్ ఇన్ అయి muse.ai తెరిచి రిఫ్రెష్ చేయండి."
+  },
   "emptyOpenCode": {
     "message": "ఇంకా డేటా లేదు. సెట్టింగ్‌లలో opencode.ai/console నుండి API కీని జోడించి, ఆపై రిఫ్రెష్ చేయండి."
   },

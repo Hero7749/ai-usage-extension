@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Datu vēl nav. Atveriet gemini.google.com, esot pieteicies, un atsvaidziniet."
   },
+  "emptyMuse": {
+    "message": "Datu vēl nav. Atveriet muse.ai, esot pieteicies, un atsvaidziniet."
+  },
   "emptyOpenCode": {
     "message": "Vēl nav datu. Iestatījumos pievienojiet API atslēgu no opencode.ai/console un atsvaidziniet."
   },

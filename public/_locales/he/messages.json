@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "אין נתונים עדיין. פתחו את gemini.google.com כשאתם מחוברים ורעננו."
   },
+  "emptyMuse": {
+    "message": "אין נתונים עדיין. פתחו את muse.ai כשאתם מחוברים ורעננו."
+  },
   "emptyOpenCode": {
     "message": "אין עדיין נתונים. הוסיפו מפתח API מ-opencode.ai/console בהגדרות ורעננו."
   },

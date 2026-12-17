@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "अभी कोई डेटा नहीं है। साइन इन करके gemini.google.com खोलें, फिर अपडेट करें।"
   },
+  "emptyMuse": {
+    "message": "अभी कोई डेटा नहीं है। साइन इन करके muse.ai खोलें, फिर अपडेट करें।"
+  },
   "emptyOpenCode": {
     "message": "अभी कोई डेटा नहीं है। सेटिंग्स में opencode.ai/console से API कुंजी जोड़ें, फिर रीफ़्रेश करें।"
   },

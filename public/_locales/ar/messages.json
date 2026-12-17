@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "لا توجد بيانات بعد. افتح gemini.google.com بعد تسجيل الدخول ثم حدّث."
   },
+  "emptyMuse": {
+    "message": "لا توجد بيانات بعد. افتح muse.ai بعد تسجيل الدخول ثم حدّث."
+  },
   "emptyOpenCode": {
     "message": "لا توجد بيانات بعد. أضف مفتاح API من opencode.ai/console في الإعدادات، ثم حدّث."
   },

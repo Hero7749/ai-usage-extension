@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "এখনও ডেটা নেই। সাইন ইন করা অবস্থায় gemini.google.com খুলে রিফ্রেশ করুন।"
   },
+  "emptyMuse": {
+    "message": "এখনও ডেটা নেই। সাইন ইন করা অবস্থায় muse.ai খুলে রিফ্রেশ করুন।"
+  },
   "emptyOpenCode": {
     "message": "এখনও কোনো ডেটা নেই। সেটিংসে opencode.ai/console থেকে একটি API কী যোগ করুন, তারপর রিফ্রেশ করুন।"
   },

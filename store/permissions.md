@@ -30,7 +30,9 @@ user grants that optional site access. The overlay is the same read-only
 capsule shown on claude.ai and chatgpt.com; it is registered with
 `chrome.scripting.registerContentScripts` rather than declared in the manifest
 so that Gemini access stays optional, and it is unregistered when that access
-is removed. No script is ever injected into any other page.
+is removed. After the user grants the optional muse.ai access, it is also used
+to run one read-only function in an already open muse.ai tab on each refresh
+(see the muse.ai host below). No script is ever injected into any other page.
 
 ## cookies
 
@@ -155,3 +157,16 @@ in, the same two requests are repeated under each account's `/u/N/` path.
 The same access lets the on-page overlay show these limits beside the Gemini
 message composer. Existing Google cookies are sent only to
 gemini.google.com, and no prompt, chat, or generation endpoint is ever called.
+
+## optional host: https://muse.ai/*
+
+Optional, requested only when the user turns on the Muse card in settings.
+Muse answers its usage request only when it comes from its own pages, so on each
+refresh the extension finds an already open, signed-in muse.ai tab and runs a
+small read-only function in it (through the existing `scripting` permission).
+That function makes the same subscription request the Muse usage screen makes,
+and, if Muse has changed the request's id since the last refresh, first looks
+the id up in the scripts the page has already loaded. It returns the weekly
+limit, its reset time, the plan name, and the extra-token balance line. No tab is
+ever opened, no chat or agent endpoint is called, and nothing runs on muse.ai
+when no tab is open or the Muse card is off.

@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Encara no hi ha dades. Obre gemini.google.com amb la sessió iniciada i actualitza."
   },
+  "emptyMuse": {
+    "message": "Encara no hi ha dades. Obre muse.ai amb la sessió iniciada i actualitza."
+  },
   "emptyOpenCode": {
     "message": "Encara no hi ha dades. Afegeix una clau d’API de opencode.ai/console a la configuració i actualitza."
   },

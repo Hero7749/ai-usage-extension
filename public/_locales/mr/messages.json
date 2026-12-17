@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "अद्याप डेटा नाही. साइन इन असताना gemini.google.com उघडा आणि रिफ्रेश करा."
   },
+  "emptyMuse": {
+    "message": "अद्याप डेटा नाही. साइन इन असताना muse.ai उघडा आणि रिफ्रेश करा."
+  },
   "emptyOpenCode": {
     "message": "अद्याप डेटा नाही. सेटिंग्जमध्ये opencode.ai/console वरील API की जोडा, नंतर रिफ्रेश करा."
   },

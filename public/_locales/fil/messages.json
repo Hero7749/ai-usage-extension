@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Wala pang data. Buksan ang gemini.google.com habang naka-sign in, tapos mag-refresh."
   },
+  "emptyMuse": {
+    "message": "Wala pang data. Buksan ang muse.ai habang naka-sign in, tapos mag-refresh."
+  },
   "emptyOpenCode": {
     "message": "Wala pang data. Magdagdag ng API key mula sa opencode.ai/console sa settings, pagkatapos ay i-refresh."
   },

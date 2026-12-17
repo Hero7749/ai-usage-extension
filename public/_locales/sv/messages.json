@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Inga data än. Öppna gemini.google.com när du är inloggad och uppdatera."
   },
+  "emptyMuse": {
+    "message": "Inga data än. Öppna muse.ai när du är inloggad och uppdatera."
+  },
   "emptyOpenCode": {
     "message": "Inga data ännu. Lägg till en API-nyckel från opencode.ai/console i inställningarna och uppdatera."
   },

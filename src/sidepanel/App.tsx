@@ -5,6 +5,7 @@ import geminiBrandAsset from '../assets/brands/gemini.webp';
 import kimiBrandAsset from '../assets/brands/kimi.webp';
 import minimaxBrandAsset from '../assets/brands/minimax.webp';
 import mimoBrandAsset from '../assets/brands/xiaomimimo.webp';
+import museBrandAsset from '../assets/brands/muse.webp';
 import opencodeBrandAsset from '../assets/brands/opencode.webp';
 import qwenBrandAsset from '../assets/brands/qwen.webp';
 import zaiBrandAsset from '../assets/brands/zai.webp';
@@ -119,6 +120,14 @@ const PROVIDERS: Array<{
     iconAlt: 'Google Gemini',
     emptyHint: msg('emptyGemini'),
     emptyHintLink: { host: 'gemini.google.com', url: 'https://gemini.google.com/usage' },
+  },
+  {
+    id: 'muse',
+    title: 'Muse',
+    iconSrc: museBrandAsset,
+    iconAlt: 'Muse by Meta',
+    emptyHint: msg('emptyMuse'),
+    emptyHintLink: { host: 'muse.ai', url: 'https://muse.ai/' },
   },
 ];
 

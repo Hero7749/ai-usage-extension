@@ -23,6 +23,8 @@ export const STORAGE_KEYS = {
   geminiOverlayPosition: 'gemini_overlay_position',
   glmApiKey: 'glm_api_key',
   opencodeApiKey: 'opencode_api_key',
+  /** Next.js Server Action id muse.ai currently uses for its subscription read. */
+  museActionId: 'muse_action_id',
   /** User-configurable display, badge, and overlay preferences. */
   extensionSettings: 'ai_usage_settings',
   /** Anonymous, locally generated id attached to manual problem reports. */

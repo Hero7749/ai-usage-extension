@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "እስካሁን መረጃ የለም። ገብተው gemini.google.com ን ይክፈቱና ያድሱ።"
   },
+  "emptyMuse": {
+    "message": "እስካሁን መረጃ የለም። ገብተው muse.ai ን ይክፈቱና ያድሱ።"
+  },
   "emptyOpenCode": {
     "message": "እስካሁን ምንም ውሂብ የለም። ከ opencode.ai/console የተገኘ የAPI ቁልፍ በቅንብሮች ውስጥ ያክሉ፣ ከዚያ ያድሱ።"
   },

@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Chưa có dữ liệu. Mở gemini.google.com khi đã đăng nhập rồi làm mới."
   },
+  "emptyMuse": {
+    "message": "Chưa có dữ liệu. Mở muse.ai khi đã đăng nhập rồi làm mới."
+  },
   "emptyOpenCode": {
     "message": "Chưa có dữ liệu. Thêm khóa API từ opencode.ai/console trong cài đặt, sau đó làm mới."
   },

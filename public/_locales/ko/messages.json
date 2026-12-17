@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "아직 데이터가 없습니다. 로그인한 상태로 gemini.google.com를 열고 새로고침하세요."
   },
+  "emptyMuse": {
+    "message": "아직 데이터가 없습니다. 로그인한 상태로 muse.ai를 열고 새로고침하세요."
+  },
   "emptyOpenCode": {
     "message": "아직 데이터가 없습니다. 설정에서 opencode.ai/console의 API 키를 추가한 뒤 새로고침하세요."
   },

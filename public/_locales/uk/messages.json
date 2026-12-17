@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Даних ще немає. Відкрийте gemini.google.com з активним входом і оновіть."
   },
+  "emptyMuse": {
+    "message": "Даних ще немає. Відкрийте muse.ai з активним входом і оновіть."
+  },
   "emptyOpenCode": {
     "message": "Даних поки немає. Додайте API-ключ з opencode.ai/console у налаштуваннях і оновіть."
   },

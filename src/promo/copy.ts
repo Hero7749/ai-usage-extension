@@ -31,6 +31,7 @@ export const PROVIDER_HOSTS: Record<string, string> = {
   qwen: 'qwencloud.com',
   opencode: 'opencode.ai',
   gemini: 'gemini.google.com',
+  muse: 'muse.ai',
 };
 
 const TRANSLATIONS = import.meta.glob<PromoCopy>('./copy/*.json', {

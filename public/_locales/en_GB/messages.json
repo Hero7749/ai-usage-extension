@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "No data yet. Open gemini.google.com while signed in, then refresh."
   },
+  "emptyMuse": {
+    "message": "No data yet. Open muse.ai while signed in, then refresh."
+  },
   "emptyOpenCode": {
     "message": "No data yet. Add an API key from opencode.ai/console in settings, then refresh."
   },
