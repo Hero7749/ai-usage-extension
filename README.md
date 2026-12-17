@@ -1,24 +1,27 @@
-# AI Usage Tracker: Claude, Codex, Gemini, Kimi, Cursor, GLM, Qwen
+# AI Usage Tracker: Claude, Codex, Gemini, Muse, Kimi, Cursor, GLM, Qwen
 
 [![CI](https://github.com/cupcakedev/ai-usage-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/cupcakedev/ai-usage-extension/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 A Chrome extension (Manifest V3) that tracks usage limits from **Claude**, **Codex**,
 **MiniMax**, **Kimi Code**, **Cursor**, **Xiaomi MiMo**, the **GLM Coding Plan**
-(z.ai), the **Qwen Coding Plan** (Qwen Cloud), **Gemini**, and **OpenCode Go** (with a Console API key), using your existing browser
+(z.ai), the **Qwen Coding Plan** (Qwen Cloud), **Gemini**, **Muse** (muse.ai), and **OpenCode Go** (with a Console API key), using your existing browser
 sessions. It surfaces the data in a popup, an on-page overlay, and the toolbar
 badge.
 
 ## Features
 
 - **Live limits** for Claude, Codex, MiniMax, Kimi Code, Cursor, Xiaomi MiMo, and the
-  GLM and Qwen Coding Plans, plus Gemini and OpenCode Go: percentage used, raw counts, and time to reset when
+  GLM and Qwen Coding Plans, plus Gemini, Muse and OpenCode Go: percentage used, raw counts, and time to reset when
   exposed by the provider.
 - **Gemini with several Google accounts**: every account signed in to the browser
   is picked up automatically; the first one fills the main bars and the others are
   listed below it by email.
+- **Muse weekly limit and extra tokens**: read through an open, signed-in muse.ai tab,
+  because Muse only answers its usage request from its own pages. With no muse.ai tab
+  open, the card keeps the last reading.
 - **Toolbar badge** showing your highest current usage at a glance.
-- **On-page overlay** on `claude.ai`, `chatgpt.com` and `gemini.google.com` (once Gemini access is granted) — a collapsible capsule rendered in a Shadow DOM,
+- **On-page overlay** on `claude.ai`, `chatgpt.com`, `gemini.google.com` and `muse.ai` (once Gemini or Muse access is granted) — a collapsible capsule rendered in a Shadow DOM,
   so it never clashes with the host page's styles. Drag the side tab to move it along
   the right edge, or drag the expanded card's header to place it anywhere; the position
   is remembered per site, and double-clicking the header resets it.

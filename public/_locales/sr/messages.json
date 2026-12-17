@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Још нема података. Отворите gemini.google.com пријављени и освежите."
   },
+  "emptyMuse": {
+    "message": "Још нема података. Отворите muse.ai пријављени и освежите."
+  },
   "emptyOpenCode": {
     "message": "Још нема података. Додајте API кључ са opencode.ai/console у подешавањима, па освежите."
   },

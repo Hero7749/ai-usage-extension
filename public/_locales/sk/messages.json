@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Zatiaľ žiadne dáta. Otvorte gemini.google.com prihlásení a obnovte."
   },
+  "emptyMuse": {
+    "message": "Zatiaľ žiadne dáta. Otvorte muse.ai prihlásení a obnovte."
+  },
   "emptyOpenCode": {
     "message": "Zatiaľ žiadne údaje. Pridajte v nastaveniach kľúč API z opencode.ai/console a obnovte."
   },

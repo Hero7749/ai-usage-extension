@@ -29,7 +29,8 @@
   ],
   "optional_host_permissions": [
     "https://opencode.ai/*",
-    "https://gemini.google.com/*"
+    "https://gemini.google.com/*",
+    "https://muse.ai/*"
   ],
   "background": {
     "service_worker": "src/background/index.ts",

@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Ancora nessun dato. Apri gemini.google.com con accesso effettuato e aggiorna."
   },
+  "emptyMuse": {
+    "message": "Ancora nessun dato. Apri muse.ai con accesso effettuato e aggiorna."
+  },
   "emptyOpenCode": {
     "message": "Ancora nessun dato. Aggiungi una chiave API di opencode.ai/console nelle impostazioni, poi aggiorna."
   },

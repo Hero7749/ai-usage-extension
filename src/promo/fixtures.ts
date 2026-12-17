@@ -99,6 +99,15 @@ const GEMINI_USAGE: ExternalProviderUsage = {
   lastUpdated: NOW - 2 * MINUTE,
 };
 
+const MUSE_USAGE: ExternalProviderUsage = {
+  plan: 'Power',
+  session: { percentage: 0, resetsAt: null, available: false },
+  weekly: { percentage: 36, resetsAt: resetsIn(3 * DAY + 7 * HOUR) },
+  models: [],
+  status: 'ok',
+  lastUpdated: NOW - 4 * MINUTE,
+};
+
 const OPENCODE_USAGE: ExternalProviderUsage = {
   plan: 'Go',
   session: { percentage: 38, resetsAt: resetsIn(2 * HOUR + 41 * MINUTE) },
@@ -129,6 +138,7 @@ const USAGE: Record<ProviderId, PromoProvider['usage']> = {
   qwen: QWEN_USAGE,
   opencode: OPENCODE_USAGE,
   gemini: GEMINI_USAGE,
+  muse: MUSE_USAGE,
 };
 
 const METRICS: Record<ProviderId, ProviderMetric[]> = {
@@ -142,6 +152,7 @@ const METRICS: Record<ProviderId, ProviderMetric[]> = {
   qwen: ['session', 'weekly', 'reset', 'plan'],
   opencode: ['session', 'weekly', 'reset', 'plan'],
   gemini: ['session', 'weekly', 'reset'],
+  muse: ['weekly', 'reset', 'plan'],
 };
 
 const LABEL_OVERRIDES: Partial<

@@ -14,9 +14,10 @@ export type ProviderId =
   | 'glm'
   | 'qwen'
   | 'opencode'
-  | 'gemini';
+  | 'gemini'
+  | 'muse';
 
-export type OverlayProviderId = Extract<ProviderId, 'claude' | 'codex' | 'gemini'>;
+export type OverlayProviderId = Extract<ProviderId, 'claude' | 'codex' | 'gemini' | 'muse'>;
 
 export interface UsageLimit {
   percentage: number;
@@ -79,6 +80,7 @@ export type GlmUsage = ExternalProviderUsage;
 export type QwenUsage = ExternalProviderUsage;
 export type OpenCodeUsage = ExternalProviderUsage;
 export type GeminiUsage = ExternalProviderUsage;
+export type MuseUsage = ExternalProviderUsage;
 
 export type ProviderIssue = 'auth';
 
@@ -93,6 +95,7 @@ export interface UsageState {
   qwen?: QwenUsage;
   opencode?: OpenCodeUsage;
   gemini?: GeminiUsage;
+  muse?: MuseUsage;
   issues?: Partial<Record<ProviderId, ProviderIssue>>;
 }
 

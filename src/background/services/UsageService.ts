@@ -6,6 +6,7 @@ import {
   CodexUsage,
   CursorUsage,
   GeminiUsage,
+  MuseUsage,
   GlmUsage,
   KimiUsage,
   MiniMaxUsage,
@@ -1040,6 +1041,139 @@ const buildGeminiUsage = (accounts: GeminiAccount[]): GeminiUsage | null => {
   };
 };
 
+/* -------------------- Muse -------------------- */
+
+const MUSE_TAB_PATTERN = 'https://muse.ai/*';
+const MUSE_SUBSCRIPTION_ACTION = 'fetchSubscriptionAction';
+const MUSE_MAX_TABS = 3;
+
+export interface MusePageResult {
+  actionId: string | null;
+  status: number;
+  contentType: string;
+  body: string;
+}
+
+/**
+ * Runs inside a signed-in muse.ai tab (MAIN world) through chrome.scripting.executeScript, which
+ * serializes it — so it must stay self-contained and cannot reference anything in this module.
+ *
+ * muse.ai only exposes the subscription read as a Next.js Server Action. Server Actions refuse a
+ * POST whose Origin is not the site itself, so the extension cannot call it from the worker, and
+ * the action id changes with each muse.ai deploy. The cached id is tried first; when it no longer
+ * answers, the id is looked up again in the scripts the page has already loaded.
+ */
+export const readMuseSubscriptionInPage = async (
+  cachedId: string | null,
+  actionName: string,
+): Promise<MusePageResult> => {
+  const looksValid = (result: MusePageResult): boolean =>
+    result.status === 200 &&
+    result.contentType.includes('text/x-component') &&
+    result.body.includes('"subscription"');
+
+  const call = async (actionId: string): Promise<MusePageResult> => {
+    const response = await fetch(location.pathname, {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10_000),
+      headers: {
+        Accept: 'text/x-component',
+        'Content-Type': 'text/plain;charset=UTF-8',
+        'Next-Action': actionId,
+      },
+      body: JSON.stringify([{ includeAgreement: true }]),
+    });
+    return {
+      actionId,
+      status: response.status,
+      contentType: response.headers.get('content-type') ?? '',
+      body: await response.text(),
+    };
+  };
+
+  const findActionId = async (): Promise<string | null> => {
+    const pattern = new RegExp(
+      `createServerReference\\)?\\(\\s*"([0-9a-f]{40,})"[^)]*?"${actionName}"`,
+    );
+    const urls = new Set(
+      [
+        ...performance.getEntriesByType('resource').map((entry) => entry.name),
+        ...Array.from(document.scripts, (script) => script.src),
+      ].filter((url) => url.startsWith(`${location.origin}/_next/`) && /\.js(\?|$)/.test(url)),
+    );
+    for (const url of Array.from(urls).slice(0, 400)) {
+      try {
+        const source = await (await fetch(url, { cache: 'force-cache' })).text();
+        if (!source.includes(actionName)) continue;
+        const match = source.match(pattern);
+        if (match) return match[1];
+      } catch {
+        // A script that fails to load cannot hold the id; keep scanning.
+      }
+    }
+    return null;
+  };
+
+  let result: MusePageResult | null = null;
+  if (cachedId) result = await call(cachedId).catch(() => null);
+  if (result && looksValid(result)) return result;
+
+  const actionId = await findActionId();
+  if (!actionId) return { actionId: null, status: 0, contentType: '', body: '' };
+  if (actionId === cachedId && result) return result;
+  return call(actionId).catch(() => ({ actionId, status: 0, contentType: '', body: '' }));
+};
+
+/** Pulls the `subscription` object out of a React Server Components (`text/x-component`) reply. */
+const museSubscriptionFrom = (text: string): Json | null => {
+  for (const line of text.split('\n')) {
+    const separator = line.indexOf(':');
+    if (separator <= 0) continue;
+    try {
+      const row = asJson(JSON.parse(line.slice(separator + 1)) as unknown);
+      const subscription = asJson(row?.subscription);
+      if (subscription) return subscription;
+    } catch {
+      // Non-JSON rows (references, hints) carry no subscription.
+    }
+  }
+  return null;
+};
+
+const buildMuseUsage = (subscription: Json | null): MuseUsage | null => {
+  if (!subscription) return null;
+  const usage = asJson(subscription.usage);
+  const percentUsed = readNumeric(usage?.percentUsed);
+  const weekly =
+    percentUsed === null
+      ? unavailableLimit()
+      : buildLimit(percentUsed, epochToIso(usage?.resetsAt));
+
+  // Extra (top-up) tokens never expire, so they are a balance footnote rather than a bar with a
+  // reset. Muse already words that line in the account's language; fall back to our own.
+  const balance = readNumeric(subscription.topupBalance);
+  const total = readNumeric(subscription.topupTotal);
+  const topupLabel = readString(subscription.topupRowLabel) ?? 'Extra tokens';
+  const topupValue =
+    readString(subscription.topupRowValueLabel) ??
+    (balance !== null && total !== null && total > 0
+      ? `${clampPercent(100 - (Math.min(Math.max(balance, 0), total) / total) * 100)}% used`
+      : null);
+  const summary = topupValue ? `${topupLabel} · ${topupValue}` : null;
+  if (!isLimitAvailable(weekly) && !summary) return null;
+
+  const plan = readString(asJson(subscription.tier)?.name);
+  return {
+    ...(plan ? { plan } : {}),
+    ...finalize({ session: unavailableLimit(), weekly }),
+    models: [],
+    ...(summary ? { summary } : {}),
+    raw: { tier: subscription.tier, usage: subscription.usage },
+  };
+};
+
 /* -------------------- HTTP -------------------- */
 
 const isChallengeResponse = (headers: Headers): boolean =>
@@ -1197,6 +1331,7 @@ export class UsageService {
       refreshKeyedProvider('glm', () => this.fetchGlmUsage()),
       refreshKeyedProvider('opencode', () => this.fetchOpenCodeUsage()),
       refreshProvider('gemini', () => this.fetchGeminiUsage()),
+      refreshProvider('muse', () => this.fetchMuseUsage()),
     ]);
 
     // Keep the refresh in flight until every provider has settled, even if a
@@ -1380,6 +1515,44 @@ export class UsageService {
       if (windows) accounts.push({ index, email: page.email, ...windows });
     }
     return buildGeminiUsage(accounts);
+  }
+
+  /**
+   * Reads Muse through a signed-in muse.ai tab, because its subscription endpoint only answers
+   * requests made by the site itself. With no such tab open this returns null, so the last
+   * snapshot stays on the card.
+   */
+  static async fetchMuseUsage(): Promise<MuseUsage | null> {
+    if (!(await hasProviderAccess('muse'))) return null;
+
+    const tabs = await chrome.tabs.query({ url: MUSE_TAB_PATTERN }).catch(() => []);
+    const candidates = tabs.filter(
+      (tab) => tab.id !== undefined && !tab.discarded && tab.status === 'complete',
+    );
+    if (!candidates.length) return null;
+
+    const stored = await chrome.storage.local.get(STORAGE_KEYS.museActionId);
+    const cachedId = readString(stored[STORAGE_KEYS.museActionId]);
+
+    for (const tab of candidates.slice(0, MUSE_MAX_TABS)) {
+      const injections = await chrome.scripting
+        .executeScript({
+          target: { tabId: tab.id as number },
+          world: 'MAIN',
+          func: readMuseSubscriptionInPage,
+          args: [cachedId, MUSE_SUBSCRIPTION_ACTION],
+        })
+        .catch(() => []);
+      const result = injections[0]?.result as MusePageResult | undefined;
+      if (!result) continue;
+
+      const usage = buildMuseUsage(museSubscriptionFrom(result.body));
+      if (usage && result.actionId && result.actionId !== cachedId) {
+        await chrome.storage.local.set({ [STORAGE_KEYS.museActionId]: result.actionId });
+      }
+      if (usage) return usage;
+    }
+    return null;
   }
 
   private static async fetchGeminiPage(account: number): Promise<GeminiPage | null> {

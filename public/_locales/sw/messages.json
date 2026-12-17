@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Bado hakuna data. Fungua gemini.google.com ukiwa umeingia, kisha onyesha upya."
   },
+  "emptyMuse": {
+    "message": "Bado hakuna data. Fungua muse.ai ukiwa umeingia, kisha onyesha upya."
+  },
   "emptyOpenCode": {
     "message": "Bado hakuna data. Ongeza ufunguo wa API kutoka opencode.ai/console katika mipangilio, kisha onyesha upya."
   },

@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Brak danych. Otwórz gemini.google.com po zalogowaniu i odśwież."
   },
+  "emptyMuse": {
+    "message": "Brak danych. Otwórz muse.ai po zalogowaniu i odśwież."
+  },
   "emptyOpenCode": {
     "message": "Brak danych. Dodaj w ustawieniach klucz API z opencode.ai/console, a następnie odśwież."
   },

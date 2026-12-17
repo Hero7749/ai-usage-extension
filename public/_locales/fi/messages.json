@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Ei vielä tietoja. Avaa gemini.google.com kirjautuneena ja päivitä."
   },
+  "emptyMuse": {
+    "message": "Ei vielä tietoja. Avaa muse.ai kirjautuneena ja päivitä."
+  },
   "emptyOpenCode": {
     "message": "Ei vielä tietoja. Lisää asetuksiin API-avain osoitteesta opencode.ai/console ja päivitä."
   },

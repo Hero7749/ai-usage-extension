@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Belum ada data. Buka gemini.google.com sambil log masuk, kemudian muat semula."
   },
+  "emptyMuse": {
+    "message": "Belum ada data. Buka muse.ai sambil log masuk, kemudian muat semula."
+  },
   "emptyOpenCode": {
     "message": "Belum ada data. Tambah kunci API daripada opencode.ai/console dalam tetapan, kemudian muat semula."
   },

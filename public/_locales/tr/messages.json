@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Henüz veri yok. Oturum açıkken gemini.google.com'yi açın, sonra yenileyin."
   },
+  "emptyMuse": {
+    "message": "Henüz veri yok. Oturum açıkken muse.ai'yi açın, sonra yenileyin."
+  },
   "emptyOpenCode": {
     "message": "Henüz veri yok. Ayarlardan opencode.ai/console adresinden aldığınız API anahtarını ekleyin, ardından yenileyin."
   },

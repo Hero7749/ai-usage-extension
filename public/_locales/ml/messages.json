@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "ഇതുവരെ ഡാറ്റയില്ല. സൈൻ ഇൻ ചെയ്ത് gemini.google.com തുറന്ന് പുതുക്കുക."
   },
+  "emptyMuse": {
+    "message": "ഇതുവരെ ഡാറ്റയില്ല. സൈൻ ഇൻ ചെയ്ത് muse.ai തുറന്ന് പുതുക്കുക."
+  },
   "emptyOpenCode": {
     "message": "ഇതുവരെ ഡാറ്റയില്ല. ക്രമീകരണങ്ങളിൽ opencode.ai/console ൽ നിന്നുള്ള API കീ ചേർത്ത് പുതുക്കുക."
   },

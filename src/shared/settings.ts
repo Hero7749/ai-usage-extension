@@ -8,12 +8,13 @@ import type {
   ProviderMetric,
 } from './types';
 
-export const OVERLAY_PROVIDER_IDS: OverlayProviderId[] = ['claude', 'codex', 'gemini'];
+export const OVERLAY_PROVIDER_IDS: OverlayProviderId[] = ['claude', 'codex', 'gemini', 'muse'];
 
 export const OVERLAY_DEFAULTS: Record<OverlayProviderId, boolean> = {
   claude: true,
   codex: true,
   gemini: true,
+  muse: true,
 };
 
 export const OVERLAY_STORAGE_KEYS: Record<
@@ -35,6 +36,11 @@ export const OVERLAY_STORAGE_KEYS: Record<
     collapsed: STORAGE_KEYS.geminiOverlayCollapsed,
     position: STORAGE_KEYS.geminiOverlayPosition,
   },
+  muse: {
+    enabled: STORAGE_KEYS.museOverlayEnabled,
+    collapsed: STORAGE_KEYS.museOverlayCollapsed,
+    position: STORAGE_KEYS.museOverlayPosition,
+  },
 };
 
 export const PROVIDER_IDS: ProviderId[] = [
@@ -48,6 +54,7 @@ export const PROVIDER_IDS: ProviderId[] = [
   'qwen',
   'opencode',
   'gemini',
+  'muse',
 ];
 
 /**
@@ -59,6 +66,8 @@ export const PROVIDER_IDS: ProviderId[] = [
  *   and Codex, whose snapshot has no plan field at all.
  * - `summary` is the balance or spend footnote MiMo, Cursor and OpenCode produce, and the
  *   main account footnote for Gemini.
+ * - Muse only has a weekly window, so `session` is never offered; its extra-token
+ *   balance is the `summary` footnote.
  * Metrics outside this list would be dead toggles, so they are neither offered nor stored.
  */
 export const PROVIDER_SUPPORTED_METRICS: Record<ProviderId, ProviderMetric[]> = {
@@ -72,6 +81,7 @@ export const PROVIDER_SUPPORTED_METRICS: Record<ProviderId, ProviderMetric[]> = 
   qwen: ['session', 'weekly', 'reset', 'plan'],
   opencode: ['session', 'weekly', 'models', 'reset', 'plan', 'summary'],
   gemini: ['session', 'weekly', 'models', 'reset', 'summary'],
+  muse: ['weekly', 'reset', 'plan', 'summary'],
 };
 
 const PROVIDER_DEFAULTS: Record<ProviderId, ProviderDisplaySettings> = {
@@ -85,6 +95,7 @@ const PROVIDER_DEFAULTS: Record<ProviderId, ProviderDisplaySettings> = {
   qwen: { visible: false, metrics: ['session', 'weekly', 'reset'] },
   opencode: { visible: false, metrics: ['session', 'weekly', 'models', 'reset', 'summary'] },
   gemini: { visible: false, metrics: ['session', 'weekly', 'models', 'reset', 'summary'] },
+  muse: { visible: false, metrics: ['weekly', 'reset', 'plan', 'summary'] },
 };
 
 const defaultProvider = (provider: ProviderId): ProviderDisplaySettings => ({

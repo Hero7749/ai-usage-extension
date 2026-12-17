@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Aucune donnée. Ouvrez gemini.google.com connecté, puis actualisez."
   },
+  "emptyMuse": {
+    "message": "Aucune donnée. Ouvrez muse.ai connecté, puis actualisez."
+  },
   "emptyOpenCode": {
     "message": "Aucune donnée pour l’instant. Ajoutez une clé API de opencode.ai/console dans les paramètres, puis actualisez."
   },

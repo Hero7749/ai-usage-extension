@@ -92,6 +92,9 @@
   "emptyGemini": {
     "message": "Nog geen gegevens. Open gemini.google.com terwijl je bent ingelogd en vernieuw."
   },
+  "emptyMuse": {
+    "message": "Nog geen gegevens. Open muse.ai terwijl je bent ingelogd en vernieuw."
+  },
   "emptyOpenCode": {
     "message": "Nog geen gegevens. Voeg in de instellingen een API-sleutel van opencode.ai/console toe en vernieuw."
   },
