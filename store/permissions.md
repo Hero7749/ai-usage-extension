@@ -25,12 +25,12 @@ only when the user presses Refresh or saves a new provider credential.
 
 ## scripting
 
-Used only to register the on-page usage overlay for gemini.google.com after the
-user grants that optional site access. The overlay is the same read-only
+Used only to register the on-page usage overlay for gemini.google.com and
+muse.ai after the user grants that site's optional access. The overlay is the same read-only
 capsule shown on claude.ai and chatgpt.com; it is registered with
 `chrome.scripting.registerContentScripts` rather than declared in the manifest
-so that Gemini access stays optional, and it is unregistered when that access
-is removed. After the user grants the optional muse.ai access, it is also used
+so that Gemini and Muse access stay optional, and each is unregistered when
+its access is removed. After the user grants the optional muse.ai access, it is also used
 to run one read-only function in an already open muse.ai tab on each refresh
 (see the muse.ai host below). No script is ever injected into any other page.
 
@@ -169,4 +169,5 @@ and, if Muse has changed the request's id since the last refresh, first looks
 the id up in the scripts the page has already loaded. It returns the weekly
 limit, its reset time, the plan name, and the extra-token balance line. No tab is
 ever opened, no chat or agent endpoint is called, and nothing runs on muse.ai
-when no tab is open or the Muse card is off.
+when no tab is open or the Muse card is off. The same access lets the on-page
+overlay show the weekly limit and extra-token balance beside the Muse composer.

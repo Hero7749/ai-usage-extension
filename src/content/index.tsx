@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import claudeBrandAsset from '../assets/brands/claude-anthropic.jpg?inline';
 import codexBrandAsset from '../assets/brands/codex-openai.jpg?inline';
 import geminiBrandAsset from '../assets/brands/gemini.webp?inline';
+import museBrandAsset from '../assets/brands/muse.webp?inline';
 import limitBrandAsset from '../../public/icons/limit-icon-2.0.png?inline';
 import { STORAGE_KEYS } from '../shared/constants';
 import {
@@ -145,6 +146,11 @@ const OVERLAY_HOSTS: Record<OverlayProviderId, OverlayHostConfig> = {
     title: 'Gemini',
     inputSelector: 'input-area-v2, rich-textarea, .ql-editor[contenteditable="true"]',
   },
+  muse: {
+    brandAsset: museBrandAsset,
+    title: 'Muse',
+    inputSelector: 'textarea, [contenteditable="true"][role="textbox"], [contenteditable="true"]',
+  },
 };
 
 const hostname = window.location.hostname;
@@ -152,7 +158,9 @@ const usageField: OverlayProviderId = hostname.includes('claude.ai')
   ? 'claude'
   : hostname.includes('gemini.google.com')
     ? 'gemini'
-    : 'codex';
+    : hostname === 'muse.ai'
+      ? 'muse'
+      : 'codex';
 
 const UNAVAILABLE: UsageLimit = { percentage: 0, resetsAt: null, available: false };
 
@@ -550,6 +558,10 @@ const UsageOverlay: React.FC = () => {
                   now={now}
                   percentageDisplay={percentageDisplay}
                 />
+              )}
+              {usageField === 'muse' && usage && 'summary' in usage && usage.summary && (
+                // Muse keeps working on extra tokens once the weekly limit is spent.
+                <p className="aiu-footnote">{usage.summary}</p>
               )}
             </>
           ) : isLoading || isRefreshing ? (

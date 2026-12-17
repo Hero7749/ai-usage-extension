@@ -16,6 +16,7 @@ const OVERLAY_HOSTS: Record<OverlayProviderId, string> = {
   claude: 'claude.ai',
   codex: 'chatgpt.com',
   gemini: 'gemini.google.com',
+  muse: 'muse.ai',
 };
 
 const useMissingAccess = (): Partial<Record<OverlayProviderId, boolean>> => {

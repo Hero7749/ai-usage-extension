@@ -21,7 +21,7 @@ badge.
   because Muse only answers its usage request from its own pages. With no muse.ai tab
   open, the card keeps the last reading.
 - **Toolbar badge** showing your highest current usage at a glance.
-- **On-page overlay** on `claude.ai`, `chatgpt.com` and `gemini.google.com` (once Gemini access is granted) — a collapsible capsule rendered in a Shadow DOM,
+- **On-page overlay** on `claude.ai`, `chatgpt.com`, `gemini.google.com` and `muse.ai` (once Gemini or Muse access is granted) — a collapsible capsule rendered in a Shadow DOM,
   so it never clashes with the host page's styles. Drag the side tab to move it along
   the right edge, or drag the expanded card's header to place it anywhere; the position
   is remembered per site, and double-clicking the header resets it.

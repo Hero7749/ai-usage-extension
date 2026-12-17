@@ -9,11 +9,24 @@ const sample = (percentage) => ({
   status: 'ok',
   lastUpdated: 123,
 });
-const providers = ['Claude', 'Codex', 'MiniMax', 'Kimi', 'Cursor', 'MiMo', 'Qwen', 'Gemini', 'Muse'];
+const providers = [
+  'Claude',
+  'Codex',
+  'MiniMax',
+  'Kimi',
+  'Cursor',
+  'MiMo',
+  'Qwen',
+  'Gemini',
+  'Muse',
+];
 
 const allVisible = {
   providers: Object.fromEntries(
-    [...providers.map((name) => name.toLowerCase()), 'glm', 'opencode'].map((id) => [id, { visible: true }]),
+    [...providers.map((name) => name.toLowerCase()), 'glm', 'opencode'].map((id) => [
+      id,
+      { visible: true },
+    ]),
   ),
 };
 
@@ -79,9 +92,13 @@ describe('provider refresh', () => {
 
   it('skips providers that are hidden, unless the badge or an overlay needs them', async () => {
     const settings = {
-      providers: { claude: { visible: false }, codex: { visible: false }, cursor: { visible: true } },
+      providers: {
+        claude: { visible: false },
+        codex: { visible: false },
+        cursor: { visible: true },
+      },
       badge: { mode: 'provider', provider: 'kimi' },
-      overlays: { claude: false, codex: true, gemini: false },
+      overlays: { claude: false, codex: true, gemini: false, muse: false },
     };
     const { UsageService } = serviceHarness({}, {}, settings);
     const called = [];
@@ -263,7 +280,7 @@ function workerHarness(alarm, refresh = { mode: 'auto', intervalMinutes: 5 }) {
       '../shared/locales': { loadLocaleMessages: async () => ({}) },
       '../shared/settings': { readExtensionSettings: async () => ({ language: 'auto', refresh }) },
       './badge': { updateBadge: async (state) => calls.badges.push(state) },
-      './geminiOverlay': { syncGeminiOverlayScript: async () => {} },
+      './optionalOverlays': { syncOptionalOverlayScripts: async () => {} },
       './services/analytics': { track: async () => true },
       './services/UsageService': {
         UsageService: {
@@ -602,7 +619,11 @@ describe('OpenCode usage', () => {
     assert.equal(usage.session.percentage, 12);
     assert.equal(usage.weekly.percentage, 100);
     assert.deepEqual(
-      structuredClone(usage.models).map((model) => [model.label, model.limit.percentage, model.limit.countLabel]),
+      structuredClone(usage.models).map((model) => [
+        model.label,
+        model.limit.percentage,
+        model.limit.countLabel,
+      ]),
       [
         ['Go · Monthly', 40, undefined],
         ['Budget', 25, '$5.00 / $20.00'],

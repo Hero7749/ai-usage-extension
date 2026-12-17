@@ -17,7 +17,7 @@ export type ProviderId =
   | 'gemini'
   | 'muse';
 
-export type OverlayProviderId = Extract<ProviderId, 'claude' | 'codex' | 'gemini'>;
+export type OverlayProviderId = Extract<ProviderId, 'claude' | 'codex' | 'gemini' | 'muse'>;
 
 export interface UsageLimit {
   percentage: number;
